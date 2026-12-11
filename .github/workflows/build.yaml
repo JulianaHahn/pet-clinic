@@ -4,7 +4,8 @@ env:
   #### An dieser Stelle müssen eure persönlichen Umgebungsvariablen eingetragen werden
   # Tipp: Die Token/der API-Key werden als Secrets in den Repository-Settings eingetragen und hier referenziert.
   # Test
-  GITHUB_ACCESSTOKEN: ${{ secrets.GITHUB_ACCESSTOKEN }}
+  APP_NAME: "petclinic"
+  GITHUB_ACCESSTOKEN: ${{ secrets.ACCESSTOKEN }}
 jobs:
   compile:
     name: Compile
@@ -19,5 +20,7 @@ jobs:
 
       - name: Compile, build and push
         run: |
-          #### AUFGABE COMPILE, DOCKER BUILD UND PUSH
-            # hier ist Platz für maven package und docker build
+          mvn package
+          docker build --tag 79ae884bea59 ghcr.io/julianahahn/petclinic:latest -f Dockerfile .
+          docker login --username julianahahn --password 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 ghcr.io
+          docker push ghcr.io/julianahahn/petclinic:latest
