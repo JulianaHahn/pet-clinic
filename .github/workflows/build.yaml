@@ -21,6 +21,6 @@ jobs:
       - name: Compile, build and push
         run: |
           mvn package
-          docker build --tag 79ae884bea59 ghcr.io/julianahahn/petclinic:latest -f Dockerfile .
+          docker build --tag ghcr.io/julianahahn/petclinic:latest -f Dockerfile .
           docker login --username julianahahn --password $GITHUB_ACCESSTOKEN ghcr.io
           docker push ghcr.io/julianahahn/petclinic:latest
